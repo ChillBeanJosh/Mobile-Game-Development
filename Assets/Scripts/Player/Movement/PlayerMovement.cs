@@ -80,10 +80,10 @@ public class PlayerMovement : MonoBehaviour
     [Space]
     [SerializeField] private Color trajectoryColor = Color.yellow;
     [SerializeField] private int trajectorySteps = 30;
-    [Space]
 
-
-    [Header("Movement Burst & Cooldown Settings: ")]
+    [Space] 
+    [Header("Movement Burst & Cooldown Settings: ")] 
+    [SerializeField] private bool shadowStrike = false;
     [SerializeField] private float movementDuration = 1.5f;   // How long the movement burst lasts (X seconds)
     [SerializeField] private float cooldownTime = 2.0f;       // Cooldown before the burst can be triggered again
     [SerializeField] private float lineVisualizationLength = 3f; // Length of the preview line
@@ -439,11 +439,13 @@ public class PlayerMovement : MonoBehaviour
         {
             float overlap = (boxMin.x + radius) - currentPosition.x;
             boxForce.x += boxSpringConstant * overlap;
+            shadowStrike = true;
         }
         else if (currentPosition.x > boxMax.x - radius)
         {
             float overlap = currentPosition.x - (boxMax.x - radius);
             boxForce.x -= boxSpringConstant * overlap;
+            shadowStrike = true;
         }
 
         // --- Y-Axis Boundaries (Floor / Ceiling) ---
@@ -451,6 +453,7 @@ public class PlayerMovement : MonoBehaviour
         {
             float overlap = (boxMin.y + radius) - currentPosition.y;
             boxForce.y += boxSpringConstant * overlap;
+            shadowStrike = true;
         }
         else if (currentPosition.y > boxMax.y - radius)
         {
@@ -463,11 +466,13 @@ public class PlayerMovement : MonoBehaviour
         {
             float overlap = (boxMin.z + radius) - currentPosition.z;
             boxForce.z += boxSpringConstant * overlap;
+            shadowStrike = true;
         }
         else if (currentPosition.z > boxMax.z - radius)
         {
             float overlap = currentPosition.z - (boxMax.z - radius);
             boxForce.z -= boxSpringConstant * overlap;
+            shadowStrike = true;
         }
 
         // Apply the spring repulsion force using your existing mass-based force handler
@@ -485,6 +490,8 @@ public class PlayerMovement : MonoBehaviour
     public bool GetGroundedStatus() => isGrounded;
     public bool GetHasStartedMoving() => hasStartedMoving;
     public bool GetHasAchievedSpeed() => hasAchievedSpeed;
+    public bool GetShadowStrike() =>  shadowStrike;
+    public bool SetShadowStrike(bool target) => shadowStrike = target;
 
     private void UpdateInputVisualization()
     {

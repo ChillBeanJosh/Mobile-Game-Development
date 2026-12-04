@@ -25,7 +25,7 @@ public class GameplayManager : MonoBehaviour
    [Header("Score: ")]
    [SerializeField] private TextMeshProUGUI scoreText;
    [SerializeField] private int score;
-
+   
 
    void Start()
    {

@@ -8,7 +8,7 @@
             "actions": [
                 {
                     "name": "Move",
-                    "type": "Value",
+                    "type": "PassThrough",
                     "id": "e3559154-c69d-4a5b-93bc-80fe948cae17",
                     "expectedControlType": "Vector2",
                     "processors": "",
@@ -17,7 +17,7 @@
                 },
                 {
                     "name": "Look",
-                    "type": "Value",
+                    "type": "PassThrough",
                     "id": "af0ba875-3ece-49bf-960e-c39ab5e7b2c7",
                     "expectedControlType": "Vector2",
                     "processors": "",
@@ -26,9 +26,9 @@
                 },
                 {
                     "name": "Impulse",
-                    "type": "Button",
+                    "type": "PassThrough",
                     "id": "86d9a907-8919-4694-b023-b7df6fd95b91",
-                    "expectedControlType": "",
+                    "expectedControlType": "Button",
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
@@ -148,5 +148,27 @@
             ]
         }
     ],
-    "controlSchemes": []
+    "controlSchemes": [
+        {
+            "name": "Device Usage",
+            "bindingGroup": "Device Usage",
+            "devices": [
+                {
+                    "devicePath": "<Gamepad>",
+                    "isOptional": true,
+                    "isOR": false
+                },
+                {
+                    "devicePath": "<Touchscreen>",
+                    "isOptional": true,
+                    "isOR": false
+                },
+                {
+                    "devicePath": "<Keyboard>",
+                    "isOptional": true,
+                    "isOR": false
+                }
+            ]
+        }
+    ]
 }

@@ -75,17 +75,17 @@ public class sceneManager : MonoBehaviour
     {
         int currentlyUnlocked = PlayerPrefs.GetInt(UnlockedLevelsKey, 1);
 
-        // Prevent completing a level that hasn't been unlocked.
+        //Prevent completing of a level not in order:
         if (completedLevelNumber > currentlyUnlocked)
         {
             Debug.LogWarning("Attempted to complete a locked level.");
         }
         else
         {
-            // Calculate the next level to unlock.
+            //Increment Next Level:
             int nextLevel = completedLevelNumber + 1;
 
-            // Only update if this completion unlocks something new.
+            //Update Currently Unlocked Level:
             if (nextLevel > currentlyUnlocked)
             {
                 PlayerPrefs.SetInt(UnlockedLevelsKey, nextLevel);

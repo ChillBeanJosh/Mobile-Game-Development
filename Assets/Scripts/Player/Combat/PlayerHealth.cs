@@ -6,6 +6,7 @@ public class PlayerHealth : MonoBehaviour
     [Header("References: ")]
     [SerializeField] private PlayerInput playerInput;
     [SerializeField] private PlayerMovement playerMovement;
+    [SerializeField] private AdsManagerScript adsManager;
 
     [Header("Level Progression:")]
     [SerializeField, Min(1)] private int currentLevelNumber = 1;
@@ -91,6 +92,22 @@ public class PlayerHealth : MonoBehaviour
         sceneManager.Instance.CompleteLevel(currentLevelNumber);
         //playerInput.ToggleScreenLock();
         //sceneManager.Instance.LoadLevelClear();
+    }
+
+    private void AdPopUpChance()
+    {
+        //Ad is always loaded no need to call load:
+        
+        
+        //Conditional Logic to call ShowInterstitial():
+        float clearPercentage = 0.50f;
+        if (maxSpeed / speedLevelClearThreshold >= clearPercentage)
+        {
+            //1.) Only Show An Ad When The Player Gets Over 50% of the Level CLear:
+            
+        }
+        
+        
     }
 
     public float GetCurrentScore() => currentScore;

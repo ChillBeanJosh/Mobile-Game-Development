@@ -47,7 +47,7 @@ public class ParryHitboxTrigger : MonoBehaviour
     private void IncreaseSpeed()
     {
         Vector3 currentVel = playerMovement.GetCurrentVelocity();
-        Vector3 velocityGain = currentVel * (1 + StatusUpgrade.Instance.GetUpgradedParrySpeedIncreaseFactor());
+        Vector3 velocityGain = currentVel * (1 + (movementIncreaseFactor + StatusUpgrade.Instance.GetUpgradedParrySpeedIncreaseFactor()));
         playerMovement.AddImpulse(velocityGain);
     }
 }

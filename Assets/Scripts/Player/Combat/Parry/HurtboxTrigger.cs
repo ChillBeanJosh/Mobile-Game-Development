@@ -6,7 +6,6 @@ public class HurtboxTrigger : MonoBehaviour
     [SerializeField] private PlayerMovement playerMovement;
     [SerializeField] private ParticleSystem playerHurtEffect;
     [SerializeField] private AudioSource audioSource;
-
     [Space]
 
     [Header("Hurtbox Effects:")]
@@ -18,8 +17,17 @@ public class HurtboxTrigger : MonoBehaviour
         {
             Debug.Log($"[Hurtbox Triggered] Player hit by: {other.gameObject.name}");
 
-            PlayParticleEffect(); 
-            ReduceSpeed();
+            if (playerMovement.GetShadowStrike() == true)
+            {
+                //If ShadowStrike Is True -> Automatically Parry Instead Of Hurt:
+                IncreaseSpeed();
+                playerMovement.SetShadowStrike(false);
+            }
+            else
+            {
+                PlayParticleEffect(); 
+                ReduceSpeed();
+            }
         }
     }
 
@@ -35,11 +43,19 @@ public class HurtboxTrigger : MonoBehaviour
             audioSource.Play();
         }
     }
+    
+    private void IncreaseSpeed()
+    {
+        Vector3 currentVel = playerMovement.GetCurrentVelocity();
+        Vector3 velocityGain = currentVel * 2;
+        playerMovement.AddImpulse(velocityGain);
+        Debug.Log("PLAYER HAS GOTTEN SHADOW STRIKE BOOST!!!!");
+    }
 
     private void ReduceSpeed()
     {
         Vector3 currentVel = playerMovement.GetCurrentVelocity();
-        Vector3 velocityLoss = -currentVel * (1 - StatusUpgrade.Instance.GetUpgradedParrySpeedDecreaseFactor());
+        Vector3 velocityLoss = -currentVel * (1 - (movementReductionFactor + StatusUpgrade.Instance.GetUpgradedParrySpeedDecreaseFactor()));
         playerMovement.AddImpulse(velocityLoss);
     }
 }
