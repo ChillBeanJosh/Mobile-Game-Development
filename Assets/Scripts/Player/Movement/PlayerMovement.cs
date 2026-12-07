@@ -59,6 +59,8 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private Vector3 boxMin = new Vector3(-15f, 0f, -15f);
     [SerializeField] private Vector3 boxMax = new Vector3(15f, 20f, 15f);
     [SerializeField] private float boxSpringConstant = 300f;
+    private bool hitBoundingWall = false;
+    private bool wasTouchingBoundingWall = false;
     [Space]
 
 
@@ -429,10 +431,16 @@ public class PlayerMovement : MonoBehaviour
 
     private void ApplyBoundingBoxForces()
     {
-        if (!useBoundingBox) return;
+        if (!useBoundingBox)
+        {
+            wasTouchingBoundingWall = false;
+            hitBoundingWall = false;
+            return;
+        }
 
         float radius = collisionRadius;
         Vector3 boxForce = Vector3.zero;
+        bool touchingWallNow = false;
 
         // --- X-Axis Boundaries ---
         if (currentPosition.x < boxMin.x + radius)
@@ -440,12 +448,14 @@ public class PlayerMovement : MonoBehaviour
             float overlap = (boxMin.x + radius) - currentPosition.x;
             boxForce.x += boxSpringConstant * overlap;
             shadowStrike = true;
+            touchingWallNow = true;
         }
         else if (currentPosition.x > boxMax.x - radius)
         {
             float overlap = currentPosition.x - (boxMax.x - radius);
             boxForce.x -= boxSpringConstant * overlap;
             shadowStrike = true;
+            touchingWallNow = true;
         }
 
         // --- Y-Axis Boundaries (Floor / Ceiling) ---
@@ -467,13 +477,22 @@ public class PlayerMovement : MonoBehaviour
             float overlap = (boxMin.z + radius) - currentPosition.z;
             boxForce.z += boxSpringConstant * overlap;
             shadowStrike = true;
+            touchingWallNow = true;
         }
         else if (currentPosition.z > boxMax.z - radius)
         {
             float overlap = currentPosition.z - (boxMax.z - radius);
             boxForce.z -= boxSpringConstant * overlap;
             shadowStrike = true;
+            touchingWallNow = true;
         }
+
+        // Trigger only on initial contact with a wall (rising edge)
+        if (touchingWallNow && !wasTouchingBoundingWall)
+        {
+            hitBoundingWall = true;
+        }
+        wasTouchingBoundingWall = touchingWallNow;
 
         // Apply the spring repulsion force using your existing mass-based force handler
         if (boxForce.sqrMagnitude > Epsilon)
@@ -492,6 +511,8 @@ public class PlayerMovement : MonoBehaviour
     public bool GetHasAchievedSpeed() => hasAchievedSpeed;
     public bool GetShadowStrike() =>  shadowStrike;
     public bool SetShadowStrike(bool target) => shadowStrike = target;
+    public bool GetHitBoundingWall() => hitBoundingWall;
+    public void SetHitBoundingWall(bool state) => hitBoundingWall = state;
 
     private void UpdateInputVisualization()
     {
