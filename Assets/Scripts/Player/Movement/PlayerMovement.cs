@@ -252,7 +252,7 @@ public class PlayerMovement : MonoBehaviour
             if (cooldownTimer <= 0f && _requestedMovement.sqrMagnitude > Epsilon)
             {
                 isMovementActive = true;
-                movementTimer = movementDuration;
+                movementTimer = movementDuration + StatusUpgrade.Instance.GetUpgradedFadeDuration();
                 cooldownTimer = cooldownTime;
                 hasStartedMoving = true;
             }
@@ -505,6 +505,7 @@ public class PlayerMovement : MonoBehaviour
     public bool GetGroundedStatus() => isGrounded;
     public bool GetHasStartedMoving() => hasStartedMoving;
     public bool GetHasAchievedSpeed() => hasAchievedSpeed;
+    public bool IsMovementActive() => isMovementActive;
     public bool GetShadowStrike() =>  shadowStrike;
     public bool SetShadowStrike(bool target) => shadowStrike = target;
     public bool GetHitBoundingWall() => hitBoundingWall;

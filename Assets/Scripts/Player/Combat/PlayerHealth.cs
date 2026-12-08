@@ -22,7 +22,7 @@ public class PlayerHealth : MonoBehaviour
         float currentSpeed = playerMovement.GetCurrentVelocity().magnitude;
         bool movementHasBegun = playerMovement.GetHasAchievedSpeed();
 
-        //Movement Trigger
+       
         if (movementHasBegun && currentSpeed > 0f)
         {
             //Score Trigger: Takes current speed over time, multiplies it by a score multiplier, and adds it to the current score.
@@ -111,4 +111,14 @@ public class PlayerHealth : MonoBehaviour
     }
 
     public float GetCurrentScore() => currentScore;
+
+    public float GetSpeedClearProgress()
+    {
+        if (playerMovement == null || speedLevelClearThreshold <= 0f) return 0f;
+        
+
+        float currentSpeed = playerMovement.GetCurrentVelocity().magnitude;
+
+        return Mathf.Clamp01(currentSpeed / speedLevelClearThreshold);
+    }
 }

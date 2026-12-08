@@ -127,7 +127,7 @@ public class UpgradeItemUI : MonoBehaviour
         {
             buttonText.text = isMaxed
                 ? "MAX"
-                : $"{StatusUpgrade.Instance.GetNextUpgradeCost()}";
+                : $"{StatusUpgrade.Instance.GetNextUpgradeCost(upgradeID)}";
         }
     }
 }

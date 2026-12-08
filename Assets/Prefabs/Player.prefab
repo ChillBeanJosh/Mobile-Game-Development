@@ -479,6 +479,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   playerMovement: {fileID: 8047411933551844768}
   playerHurtEffect: {fileID: 220615859378419776}
+  shadowSneakEffect: {fileID: 0}
+  audioSource: {fileID: 0}
   movementReductionFactor: 0.5
 --- !u!65 &10046972584201727
 BoxCollider:
@@ -10517,6 +10519,7 @@ MonoBehaviour:
   playerParry: {fileID: 8880024920130298631}
   playerMovement: {fileID: 8047411933551844768}
   parrySuccessEffect: {fileID: 7758529775634879222}
+  audioSource: {fileID: 0}
   parryDurationExtension: 0.5
   movementIncreaseFactor: 0.5
 --- !u!54 &960035319151018629
@@ -10557,9 +10560,9 @@ GameObject:
   - component: {fileID: 4464091481899766738}
   - component: {fileID: 8970093006386432830}
   - component: {fileID: 8047411933551844768}
+  - component: {fileID: 6145941911125444474}
   - component: {fileID: 8880024920130298631}
   - component: {fileID: 6640613546884235431}
-  - component: {fileID: 6145941911125444474}
   - component: {fileID: 6361033046519969630}
   - component: {fileID: 2056949835091000311}
   - component: {fileID: 1333279194907848160}
@@ -10606,6 +10609,8 @@ MonoBehaviour:
   cameraLean: {fileID: 2676775084484515645}
   _parryLogic: {fileID: 8880024920130298631}
   moveAcceleration: 1000
+  CameraSpeedThreshold: 550
+  targetedFocusPosition: {x: 0, y: 0, z: 0}
 --- !u!114 &8047411933551844768
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10620,6 +10625,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   root: {fileID: 8710732675396999766}
   cameraTarget: {fileID: 5203471546065126739}
+  wideZoomCameraTarget: {fileID: 0}
   playerCollider: {fileID: 6361033046519969630}
   collisionLayers:
     serializedVersion: 2
@@ -10646,45 +10652,11 @@ MonoBehaviour:
   velocityColor: {r: 0, g: 1, b: 0, a: 1}
   trajectoryColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   trajectorySteps: 350
+  shadowStrike: 0
   movementDuration: 1.5
   cooldownTime: 2
   lineVisualizationLength: 12
   inputLineRenderer: {fileID: 2056949835091000311}
---- !u!114 &8880024920130298631
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7846382053223284263}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ea864338cfc8d0446bfb713684887c1b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  playerMovement: {fileID: 8047411933551844768}
-  _requestedParry: 0
-  _isParrying: 0
-  parryDuration: 0.5
-  parryDurationTimer: 0
-  parryCooldown: 1
-  parryCooldownTimer: 0
-  parryHitBox: {fileID: 7829075905539466473}
-  playerHurtBox: {fileID: 4311891828626148075}
---- !u!114 &6640613546884235431
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7846382053223284263}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9adb1d293cafce2438a1f56a459bf803, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  playerInput: {fileID: 8970093006386432830}
-  playerMovement: {fileID: 8047411933551844768}
 --- !u!114 &6145941911125444474
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10699,7 +10671,48 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   playerMovement: {fileID: 8047411933551844768}
   JoystickControl: {fileID: 7182444233626270327}
+  Impulse: {fileID: 0}
   JoystickImage: {fileID: 765907817537439035}
+  fadeDuration: 5
+--- !u!114 &8880024920130298631
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7846382053223284263}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ea864338cfc8d0446bfb713684887c1b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  playerMovement: {fileID: 8047411933551844768}
+  parryHitboxTrigger: {fileID: 0}
+  playerHurtBox: {fileID: 4311891828626148075}
+  _requestedParry: 0
+  _isParrying: 0
+  _parrySuccess: 0
+  _parryableNearby: 0
+  parryDuration: 0.5
+  parryCooldown: 1
+--- !u!114 &6640613546884235431
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7846382053223284263}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9adb1d293cafce2438a1f56a459bf803, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  playerInput: {fileID: 8970093006386432830}
+  playerMovement: {fileID: 8047411933551844768}
+  adsManager: {fileID: 0}
+  currentLevelNumber: 1
+  speedLevelClearThreshold: 1000
+  currentScore: 0
 --- !u!135 &6361033046519969630
 SphereCollider:
   m_ObjectHideFlags: 0

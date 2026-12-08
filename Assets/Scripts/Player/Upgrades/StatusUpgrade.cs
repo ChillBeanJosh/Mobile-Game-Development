@@ -106,10 +106,25 @@ public class StatusUpgrade : MonoBehaviour
 
 
     public float GetCurrentMoney() => PlayerPrefs.GetFloat(MoneySaveKey, 0f);
-    public int GetNextUpgradeCost()
+    public int GetNextUpgradeCost(string upgradeID)
     {
-        float cost = baseUpgradeCost * Mathf.Pow(upgradeCostMultiplier, TotalUpgradesPurchased);
-        return Mathf.CeilToInt(cost);
+        // Get the level of the specific upgrade.
+        int currentLevel = GetUpgradeLevel(upgradeID);
+
+        if (currentLevel < 0)
+        {
+            Debug.LogError($"Invalid Upgrade ID: {upgradeID}");
+            return 0;
+        }
+
+        // Calculate price independently for this upgrade.
+        double cost = baseUpgradeCost *
+            System.Math.Pow(upgradeCostMultiplier, currentLevel);
+
+        return (int)System.Math.Min(
+            System.Math.Ceiling(cost),
+            int.MaxValue
+        );
     }
     public int GetMaximumUpgrades() => maximumUpgrades;
     public int GetTotalUpgradesPurchased() => TotalUpgradesPurchased;
@@ -182,7 +197,9 @@ public class StatusUpgrade : MonoBehaviour
     public bool CanPurchaseUpgrade(string upgradeID)
     {
         int level = GetUpgradeLevel(upgradeID);
-        return (level >= 0 && level < maximumUpgrades) && (GetCurrentMoney() >= GetNextUpgradeCost());
+
+        return (level >= 0 && level < maximumUpgrades)
+            && (GetCurrentMoney() >= GetNextUpgradeCost(upgradeID));
     }
 
     //Given Generic ID String -> Perform Upgrade Action:
@@ -191,25 +208,25 @@ public class StatusUpgrade : MonoBehaviour
         switch (upgradeID)
         {
             case FadeDurationID:
-                return PurchaseUpgrade(FadeDurationLevelKey, ref fadeDurationLevel);
+                return PurchaseUpgrade(upgradeID, FadeDurationLevelKey, ref fadeDurationLevel);
 
             case MoveID:
-                return PurchaseUpgrade(MoveUpgradeLevelKey, ref moveUpgradeLevel);
+                return PurchaseUpgrade(upgradeID, MoveUpgradeLevelKey, ref moveUpgradeLevel);
 
             case DragID:
-                return PurchaseUpgrade(DragUpgradeLevelKey, ref dragUpgradeLevel);
+                return PurchaseUpgrade(upgradeID, DragUpgradeLevelKey, ref dragUpgradeLevel);
 
             case ParryDurationID:
-                return PurchaseUpgrade(ParryDurationLevelKey, ref parryDurationLevel);
+                return PurchaseUpgrade(upgradeID, ParryDurationLevelKey, ref parryDurationLevel);
 
             case ParrySpeedIncreaseID:
-                return PurchaseUpgrade(ParrySpeedIncreaseLevelKey, ref parrySpeedIncreaseLevel);
+                return PurchaseUpgrade(upgradeID, ParrySpeedIncreaseLevelKey, ref parrySpeedIncreaseLevel);
 
             case ParrySpeedReductionID:
-                return PurchaseUpgrade(ParrySpeedReductionLevelKey, ref parrySpeedReductionLevel);
+                return PurchaseUpgrade(upgradeID, ParrySpeedReductionLevelKey, ref parrySpeedReductionLevel);
 
             case ScoreMultiplierID:
-                return PurchaseUpgrade(ScoreMultiplierLevelKey, ref scoreMultiplierLevel);
+                return PurchaseUpgrade(upgradeID, ScoreMultiplierLevelKey, ref scoreMultiplierLevel);
 
             default:
                 Debug.LogError($"Unknown upgrade ID: {upgradeID}");
@@ -217,7 +234,10 @@ public class StatusUpgrade : MonoBehaviour
         }
     }
 
-    private bool PurchaseUpgrade(string saveKey, ref int upgradeLevel)
+    private bool PurchaseUpgrade(
+    string upgradeID,
+    string saveKey,
+    ref int upgradeLevel)
     {
         if (upgradeLevel >= maximumUpgrades)
         {
@@ -226,24 +246,30 @@ public class StatusUpgrade : MonoBehaviour
         }
 
         float currentMoney = GetCurrentMoney();
-        int cost = GetNextUpgradeCost();
+
+        // Get the price of THIS specific upgrade.
+        int cost = GetNextUpgradeCost(upgradeID);
+
         if (currentMoney < cost)
         {
             Debug.Log("Not enough money!");
             return false;
         }
 
-        //Deduct Money + Increment Level Upgrade:
+        // Deduct Money + Increment Upgrade Level.
         PlayerPrefs.SetFloat(MoneySaveKey, currentMoney - cost);
+
         upgradeLevel++;
 
-        //Store + Save:
+        // Store + Save.
         PlayerPrefs.SetInt(saveKey, upgradeLevel);
         PlayerPrefs.Save();
-        Debug.Log($"Upgrade purchased! Cost: {cost}");
 
-        //Update UI:
+        Debug.Log($"Upgrade purchased! ID: {upgradeID}, Cost: {cost}");
+
+        // Update all subscribed upgrade panels.
         OnUpgradeDataChanged?.Invoke();
+
         return true;
     }
 

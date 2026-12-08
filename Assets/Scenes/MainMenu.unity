@@ -3152,11 +3152,11 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 556496462}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -349, y: -1023}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 511.00006, y: 3756}
   m_SizeDelta: {x: 200, y: 50}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_Pivot: {x: 0, y: 0}
 --- !u!114 &415888579
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3204,8 +3204,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 100
-  m_fontSizeBase: 100
+  m_fontSize: 120
+  m_fontSizeBase: 120
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -3242,7 +3242,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: -188.34116, y: 233.63193, z: -816.40967, w: -279.85352}
+  m_margin: {x: -126.17563, y: 233.63193, z: -809.4698, w: -458.0835}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -3804,7 +3804,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 42, y: 6}
+  m_AnchoredPosition: {x: 42, y: 65}
   m_SizeDelta: {x: 400, y: 400}
   m_Pivot: {x: 0, y: 0}
 --- !u!114 &461165075
@@ -5635,7 +5635,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   upgradeID: Drag
-  upgradeDisplayName: Drag Reduction
+  upgradeDisplayName: Friction Resistance
   text1: {fileID: 87035014}
   text2: {fileID: 1862699562}
   button1: {fileID: 614710687}
@@ -5905,7 +5905,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   upgradeID: Move
-  upgradeDisplayName: Movement
+  upgradeDisplayName: Initial Speed
   text1: {fileID: 1855744269}
   text2: {fileID: 1294273296}
   button1: {fileID: 1203746967}
@@ -6370,7 +6370,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   upgradeID: ParryDuration
-  upgradeDisplayName: Parry Duration
+  upgradeDisplayName: Increased Parry Time
   text1: {fileID: 2093617207}
   text2: {fileID: 458997690}
   button1: {fileID: 229651254}
@@ -9427,7 +9427,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   upgradeID: FadeDuration
-  upgradeDisplayName: Joystick Visibility
+  upgradeDisplayName: Steer Control
   text1: {fileID: 852861044}
   text2: {fileID: 1626546004}
   button1: {fileID: 1510834998}
