@@ -5,6 +5,7 @@ public class HurtboxTrigger : MonoBehaviour
     [Header("References: ")]
     [SerializeField] private PlayerMovement playerMovement;
     [SerializeField] private ParticleSystem playerHurtEffect;
+    [SerializeField] private ParticleSystem shadowSneakEffect;
     [SerializeField] private AudioSource audioSource;
     [Space]
 
@@ -20,6 +21,7 @@ public class HurtboxTrigger : MonoBehaviour
             if (playerMovement.GetShadowStrike() == true)
             {
                 //If ShadowStrike Is True -> Automatically Parry Instead Of Hurt:
+                shadowSneakEffect.Play();
                 IncreaseSpeed();
                 playerMovement.SetShadowStrike(false);
             }

@@ -447,14 +447,12 @@ public class PlayerMovement : MonoBehaviour
         {
             float overlap = (boxMin.x + radius) - currentPosition.x;
             boxForce.x += boxSpringConstant * overlap;
-            shadowStrike = true;
             touchingWallNow = true;
         }
         else if (currentPosition.x > boxMax.x - radius)
         {
             float overlap = currentPosition.x - (boxMax.x - radius);
             boxForce.x -= boxSpringConstant * overlap;
-            shadowStrike = true;
             touchingWallNow = true;
         }
 
@@ -463,7 +461,6 @@ public class PlayerMovement : MonoBehaviour
         {
             float overlap = (boxMin.y + radius) - currentPosition.y;
             boxForce.y += boxSpringConstant * overlap;
-            shadowStrike = true;
         }
         else if (currentPosition.y > boxMax.y - radius)
         {
@@ -476,14 +473,12 @@ public class PlayerMovement : MonoBehaviour
         {
             float overlap = (boxMin.z + radius) - currentPosition.z;
             boxForce.z += boxSpringConstant * overlap;
-            shadowStrike = true;
             touchingWallNow = true;
         }
         else if (currentPosition.z > boxMax.z - radius)
         {
             float overlap = currentPosition.z - (boxMax.z - radius);
             boxForce.z -= boxSpringConstant * overlap;
-            shadowStrike = true;
             touchingWallNow = true;
         }
 
@@ -491,6 +486,7 @@ public class PlayerMovement : MonoBehaviour
         if (touchingWallNow && !wasTouchingBoundingWall)
         {
             hitBoundingWall = true;
+            shadowStrike = true;
         }
         wasTouchingBoundingWall = touchingWallNow;
 

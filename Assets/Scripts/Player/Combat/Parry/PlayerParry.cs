@@ -8,34 +8,32 @@ public class PlayerParry : MonoBehaviour
 {
     [Header("References: ")]
     [SerializeField] private PlayerMovement playerMovement;
+    [SerializeField] private ParryHitboxTrigger parryHitboxTrigger;
+    [SerializeField] private GameObject playerHurtBox;
     [Space]
 
     [Header("Parry Booleans: ")]
     [SerializeField] private bool _requestedParry;
     [SerializeField] private bool _isParrying;
     [SerializeField] private bool _parrySuccess;
+    [SerializeField] private bool _parryableNearby;
     [Space]
 
     [Header("Parry Duration: ")]
     [SerializeField] private float parryDuration = 0.5f;
-    [SerializeField] private float parryDurationTimer = 0f;
+     private float parryDurationTimer = 0f;
     [Space]
 
     [Header("Parry Cooldown: ")]
     [SerializeField] private float parryCooldown = 1f;
-    [SerializeField] private float parryCooldownTimer = 0f;
-    [Space]
-
-    [Header("Collider References: ")]
-    [SerializeField] private GameObject parryHitBox;
-    [SerializeField] private GameObject playerHurtBox;
+    private float parryCooldownTimer = 0f;
+   
 
     void Awake()
     {
-        if (parryHitBox != null)
-        {
-            parryHitBox.SetActive(false);
-        }
+        //Ensure All Refrences Are Enabled:
+        if (parryHitboxTrigger != null) parryHitboxTrigger.gameObject.SetActive(true);
+        if (playerHurtBox != null) playerHurtBox.SetActive(true);
     }
 
     public void UpdateParry(ParryInput input)
@@ -45,15 +43,16 @@ public class PlayerParry : MonoBehaviour
 
     public void ReadParry()
     {
-
         float dt = Time.fixedDeltaTime;
         float currentSpeed = playerMovement.GetCurrentVelocity().magnitude;
+
 
         //Decrement Parry CD Timer:
         if (parryCooldownTimer > 0f)
         {
             parryCooldownTimer -= dt;
         }
+
 
         if (_isParrying)
         {
@@ -84,12 +83,15 @@ public class PlayerParry : MonoBehaviour
     {
         //Set Parry True and Reset Timers:
         _isParrying = true;
+        _parrySuccess = false;
         parryDurationTimer = parryDuration;
         parryCooldownTimer = parryCooldown;
 
-        //Enable Parry Hitbox, Disable Player Hurtbox:
-        if (parryHitBox != null) parryHitBox.SetActive(true);
+        //Disable Player Hurtbox:
         if (playerHurtBox != null) playerHurtBox.SetActive(false);
+
+        //Enable Parry Hitbox:
+        if (parryHitboxTrigger != null) parryHitboxTrigger.BeginParryWindow();
     }
 
     private void EndParry()
@@ -97,8 +99,7 @@ public class PlayerParry : MonoBehaviour
         //Set Parry False:
         _isParrying = false;
 
-        //Disable Parry Hitbox, Enable Player Hurtbox:
-        if (parryHitBox != null) parryHitBox.SetActive(false);
+        //Enable Player Hurtbox:
         if (playerHurtBox != null) playerHurtBox.SetActive(true);
     }
 
@@ -108,7 +109,15 @@ public class PlayerParry : MonoBehaviour
         parryDurationTimer += duration;
     }
 
+    //Called by ParryHitboxTrigger when enemies enter/exit:
+    public void SetParryableNearby(bool value)
+    {
+        _parryableNearby = value;
+    }
+    public bool HasParryableNearby() => _parryableNearby;
+
     public bool IsParrying() => _isParrying;
+
     public bool SetSuccessfulParry(bool value) => _parrySuccess = value;
     public bool GetSuccessfulParry() => _parrySuccess;
 }
