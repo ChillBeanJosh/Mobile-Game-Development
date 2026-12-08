@@ -39,12 +39,12 @@ public class AdsManagerScript : MonoBehaviour
         };
         
         // Load the initial ad
-        LoadInterstitial();      
+        LoadInterstitial();
+
+
+        // Show the interstitial ad
+        ShowInterstitial();
         
-        /*
-        if (!adReady)
-        //ShowInterstitial();
-        */
     }
     
     public void LoadInterstitial()

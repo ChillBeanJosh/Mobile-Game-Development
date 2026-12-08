@@ -1086,6 +1086,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 81d846d345901f24bbe87cad07f21ce1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  sceneName: 
   button: {fileID: 114491988}
 --- !u!1 &140908108
 GameObject:
@@ -2569,6 +2570,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 81d846d345901f24bbe87cad07f21ce1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  sceneName: 
   button: {fileID: 335147353}
 --- !u!1 &365358136
 GameObject:
@@ -4275,6 +4277,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 81d846d345901f24bbe87cad07f21ce1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  sceneName: 
   button: {fileID: 528462605}
 --- !u!1 &556496460
 GameObject:
@@ -6649,6 +6652,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 81d846d345901f24bbe87cad07f21ce1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  sceneName: 
   button: {fileID: 1146887603}
 --- !u!1 &1189481260
 GameObject:
@@ -6869,19 +6873,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1198347730}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 4539367447914728498}
-        m_TargetAssemblyTypeName: sceneManager, Assembly-CSharp
-        m_MethodName: LoadNewGame2
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
 --- !u!114 &1198347730
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6932,6 +6924,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 81d846d345901f24bbe87cad07f21ce1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  sceneName: 
   button: {fileID: 1198347729}
 --- !u!1 &1203746965
 GameObject:
@@ -7328,19 +7321,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1247021825}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 4539367447914728498}
-        m_TargetAssemblyTypeName: sceneManager, Assembly-CSharp
-        m_MethodName: LoadNewGame1
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
 --- !u!114 &1247021825
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7391,6 +7372,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 81d846d345901f24bbe87cad07f21ce1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  sceneName: Level_1
   button: {fileID: 1247021824}
 --- !u!1 &1249280395
 GameObject:
@@ -7526,6 +7508,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 81d846d345901f24bbe87cad07f21ce1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  sceneName: 
   button: {fileID: 1249280397}
 --- !u!1 &1281166314
 GameObject:
@@ -7661,6 +7644,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 81d846d345901f24bbe87cad07f21ce1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  sceneName: 
   button: {fileID: 1281166316}
 --- !u!1 &1294273294
 GameObject:
@@ -8449,6 +8433,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 81d846d345901f24bbe87cad07f21ce1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  sceneName: 
   button: {fileID: 1486693237}
 --- !u!1 &1496456489
 GameObject:
@@ -8841,6 +8826,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 81d846d345901f24bbe87cad07f21ce1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  sceneName: 
   button: {fileID: 1561129952}
 --- !u!1 &1576230606
 GameObject:
@@ -9237,6 +9223,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 81d846d345901f24bbe87cad07f21ce1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  sceneName: 
   button: {fileID: 1631955766}
 --- !u!1 &1647689448
 GameObject:
@@ -11237,6 +11224,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6448682974552810764, guid: e35d3009093594a67a5626804788c1c2, type: 3}
+      propertyPath: appKey
+      value: 29244ac15
+      objectReference: {fileID: 0}
+    - target: {fileID: 6448682974552810764, guid: e35d3009093594a67a5626804788c1c2, type: 3}
+      propertyPath: interstitialAdKey
+      value: cqh278cfr0slc7do
+      objectReference: {fileID: 0}
     - target: {fileID: 7039952373890221341, guid: e35d3009093594a67a5626804788c1c2, type: 3}
       propertyPath: m_Name
       value: sceneManager
@@ -11246,17 +11241,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e35d3009093594a67a5626804788c1c2, type: 3}
---- !u!114 &4539367447914728498 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8230797975234614673, guid: e35d3009093594a67a5626804788c1c2, type: 3}
-  m_PrefabInstance: {fileID: 4539367447914728497}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 69c432f4ed1ee4333be454478f542b3b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

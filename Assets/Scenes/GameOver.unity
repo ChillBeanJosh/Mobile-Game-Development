@@ -1223,7 +1223,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1699734162}
         m_TargetAssemblyTypeName: sceneManager, Assembly-CSharp
-        m_MethodName: LoadNewGame2
+        m_MethodName: RetryLastLevel
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

@@ -556,11 +556,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5978028587123681009, guid: 89e6bdaf74f9cbc44a81e5dcc6aae47d, type: 3}
   m_PrefabInstance: {fileID: 5117931110962163052}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &444264194 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 7039952373890221341, guid: e35d3009093594a67a5626804788c1c2, type: 3}
-  m_PrefabInstance: {fileID: 1619798574}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &588048327
 GameObject:
   m_ObjectHideFlags: 0
@@ -2339,44 +2334,19 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 7039952373890221341, guid: e35d3009093594a67a5626804788c1c2, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1619798578}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e35d3009093594a67a5626804788c1c2, type: 3}
 --- !u!114 &1619798575 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8230797975234614673, guid: e35d3009093594a67a5626804788c1c2, type: 3}
   m_PrefabInstance: {fileID: 1619798574}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 444264194}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 69c432f4ed1ee4333be454478f542b3b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &1619798578
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 444264194}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 625d59a0e2d92bd43bc98a181e882c40, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  baseUpgradeCost: 100
-  upgradeCostMultiplier: 1.5
-  maximumUpgrades: 10
-  fadeDuration_IncrementValue: 0
-  moveAcceleration_IncrementValue: 0
-  dragCoefficient_DecrementValue: 0
-  parryDuration_IncrementValue: 0
-  parryMovespeedIncreaseFactor_IncrementValue: 0
-  parryMoveSpeedReductionFactor_DecrementValue: 0
-  scoreMultiplier_IncrementValue: 0
 --- !u!4 &1678825647 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2439126851761388377, guid: 98ea667705d2be741a61f34b015f419d, type: 3}

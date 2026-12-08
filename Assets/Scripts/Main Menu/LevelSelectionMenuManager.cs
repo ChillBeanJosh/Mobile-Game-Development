@@ -21,12 +21,14 @@ public class LevelSelectionMenuManager : MonoBehaviour
         //Update each level button:
         for (int i = 0; i < levelObjects.Length; i++)
         {
-            if (levelObjects[i] == null || levelObjects[i].button == null) continue;
+            if (levelObjects[i] == null) continue;
 
             // Index 0 = Level 1
             // Index 1 = Level 2
             // Index 2 = Level 3
-            levelObjects[i].button.interactable = i < UnlockedLevels;
+            bool isUnlocked = i < UnlockedLevels;
+
+            levelObjects[i].SetInteractable(isUnlocked);
         }
     }
 

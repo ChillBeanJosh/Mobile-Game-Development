@@ -82,16 +82,16 @@ public class PlayerHealth : MonoBehaviour
     private void OnDie()
     {
         SaveRunData();
-        //playerInput.ToggleScreenLock();
+        sceneManager.Instance.SaveCurrentLevelForRetry();
         sceneManager.Instance.LoadGameOver();
     }
 
     private void OnClear()
     {
         SaveRunData();
+        sceneManager.Instance.SaveCurrentLevelForRetry();
         sceneManager.Instance.CompleteLevel(currentLevelNumber);
-        //playerInput.ToggleScreenLock();
-        //sceneManager.Instance.LoadLevelClear();
+        sceneManager.Instance.LoadLevelClear();
     }
 
     private void AdPopUpChance()
