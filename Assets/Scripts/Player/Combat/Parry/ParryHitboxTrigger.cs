@@ -8,6 +8,7 @@ public class ParryHitboxTrigger : MonoBehaviour
     [SerializeField] private PlayerMovement playerMovement;
     [Space]
     [SerializeField] private ParticleSystem parrySuccessEffect;
+    [SerializeField] private ParticleSystem parrySuccessEffect2;
     [SerializeField] private AudioSource audioSource;
     [Space]
 
@@ -78,6 +79,11 @@ public class ParryHitboxTrigger : MonoBehaviour
         if (parrySuccessEffect != null)
         {
             parrySuccessEffect.Play();
+        }
+
+        if (parrySuccessEffect2 != null)
+        {
+            parrySuccessEffect2.Play();
         }
 
         if (audioSource != null)
