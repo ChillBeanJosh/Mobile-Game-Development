@@ -5,8 +5,10 @@ public class StatusUpgrade : MonoBehaviour
 {
     public static StatusUpgrade Instance { get; private set; }
 
-    // Shared currency key used by PlayerHealth and StatusUpgrade.
+
+    //Shared currency key used by PlayerHealth and StatusUpgrade.
     public const string MoneySaveKey = "TotalMoney";
+
 
     //Upgrade IDs used by the UI:
     public const string FadeDurationID = "FadeDuration";
@@ -17,7 +19,8 @@ public class StatusUpgrade : MonoBehaviour
     public const string ParrySpeedReductionID = "ParrySpeedReduction";
     public const string ScoreMultiplierID = "ScoreMultiplier";
 
-    //
+
+    //Upgrade Level Keys used for PlayerPrefs:
     private const string FadeDurationLevelKey = "FadeDurationLevel";
     private const string MoveUpgradeLevelKey = "MoveUpgradeLevel";
     private const string DragUpgradeLevelKey = "DragUpgradeLevel";
@@ -108,7 +111,6 @@ public class StatusUpgrade : MonoBehaviour
     public float GetCurrentMoney() => PlayerPrefs.GetFloat(MoneySaveKey, 0f);
     public int GetNextUpgradeCost(string upgradeID)
     {
-        // Get the level of the specific upgrade.
         int currentLevel = GetUpgradeLevel(upgradeID);
 
         if (currentLevel < 0)
@@ -117,14 +119,11 @@ public class StatusUpgrade : MonoBehaviour
             return 0;
         }
 
-        // Calculate price independently for this upgrade.
-        double cost = baseUpgradeCost *
-            System.Math.Pow(upgradeCostMultiplier, currentLevel);
+        // Calculate the cost using the formula: baseCost * (multiplier ^ currentLevel)
+        double cost = baseUpgradeCost * System.Math.Pow(upgradeCostMultiplier, currentLevel);
 
-        return (int)System.Math.Min(
-            System.Math.Ceiling(cost),
-            int.MaxValue
-        );
+        //Ensure the cost does not exceed int.MaxValue and round up to the nearest whole number
+        return (int)System.Math.Min(System.Math.Ceiling(cost), int.MaxValue);
     }
     public int GetMaximumUpgrades() => maximumUpgrades;
     public int GetTotalUpgradesPurchased() => TotalUpgradesPurchased;
@@ -197,9 +196,7 @@ public class StatusUpgrade : MonoBehaviour
     public bool CanPurchaseUpgrade(string upgradeID)
     {
         int level = GetUpgradeLevel(upgradeID);
-
-        return (level >= 0 && level < maximumUpgrades)
-            && (GetCurrentMoney() >= GetNextUpgradeCost(upgradeID));
+        return (level >= 0 && level < maximumUpgrades) && (GetCurrentMoney() >= GetNextUpgradeCost(upgradeID));
     }
 
     //Given Generic ID String -> Perform Upgrade Action:
@@ -234,10 +231,7 @@ public class StatusUpgrade : MonoBehaviour
         }
     }
 
-    private bool PurchaseUpgrade(
-    string upgradeID,
-    string saveKey,
-    ref int upgradeLevel)
+    private bool PurchaseUpgrade(string upgradeID, string saveKey, ref int upgradeLevel)
     {
         if (upgradeLevel >= maximumUpgrades)
         {
@@ -246,28 +240,23 @@ public class StatusUpgrade : MonoBehaviour
         }
 
         float currentMoney = GetCurrentMoney();
-
-        // Get the price of THIS specific upgrade.
         int cost = GetNextUpgradeCost(upgradeID);
-
         if (currentMoney < cost)
         {
             Debug.Log("Not enough money!");
             return false;
         }
 
-        // Deduct Money + Increment Upgrade Level.
+        //Deduct Money + Increment Upgrade Level:
         PlayerPrefs.SetFloat(MoneySaveKey, currentMoney - cost);
-
         upgradeLevel++;
 
-        // Store + Save.
+        //Store + Save:
         PlayerPrefs.SetInt(saveKey, upgradeLevel);
         PlayerPrefs.Save();
-
         Debug.Log($"Upgrade purchased! ID: {upgradeID}, Cost: {cost}");
 
-        // Update all subscribed upgrade panels.
+        //Update all subscribed upgrade panels:
         OnUpgradeDataChanged?.Invoke();
 
         return true;
@@ -297,11 +286,8 @@ public class StatusUpgrade : MonoBehaviour
 
         //Reset Currency:
         PlayerPrefs.SetFloat(MoneySaveKey, 0f);
-
-
         PlayerPrefs.Save();
         OnUpgradeDataChanged?.Invoke();
-
         Debug.Log("All currency and upgrades have been reset!");
     }
 

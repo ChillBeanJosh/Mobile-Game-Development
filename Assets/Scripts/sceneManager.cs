@@ -40,13 +40,15 @@ public class sceneManager : MonoBehaviour
         // Verify that the requested scene exists in Build Settings.
         if (!Application.CanStreamedLevelBeLoaded(sceneName))
         {
-            Debug.LogError(
-                $"Scene '{sceneName}' cannot be loaded. Check Build Settings."
-            );
+            Debug.LogError($"Scene '{sceneName}' cannot be loaded. Check Build Settings.");
             return;
         }
-
         SceneManager.LoadScene(sceneName);
+    }
+
+    public void LoadMainMenu()
+    {
+        SceneManager.LoadScene(Scene.MainMenu.ToString());
     }
 
     public void LoadLevelClear()
@@ -54,26 +56,11 @@ public class sceneManager : MonoBehaviour
         SceneManager.LoadScene(Scene.ClearLevel.ToString());
     }
 
-    //Loads next Scene in build index.
-    public void LoadNextScene()
-    {
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
-    }
-
-
-    //Loads the Main Menu Scene.
-    public void LoadMainMenu()
-    {
-        SceneManager.LoadScene(Scene.MainMenu.ToString());
-    }
-
-
     public void LoadGameOver()
     {
         SceneManager.LoadScene(Scene.GameOver.ToString());
     }
 
-    //Restarts the current Scene.
     public void RestartScene()
     {
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
@@ -98,7 +85,6 @@ public class sceneManager : MonoBehaviour
             {
                 PlayerPrefs.SetInt(UnlockedLevelsKey, nextLevel);
                 PlayerPrefs.Save();
-
                 Debug.Log($"Level {nextLevel} Unlocked!");
             }
         }
@@ -106,22 +92,19 @@ public class sceneManager : MonoBehaviour
 
     public void SaveCurrentLevelForRetry()
     {
-        // Get the currently active scene.
         string currentSceneName = SceneManager.GetActiveScene().name;
 
-        // Store the scene name for replay.
+        //Store Scene Name For Retry:
         PlayerPrefs.SetString(RetrySceneKey, currentSceneName);
         PlayerPrefs.Save();
-
         Debug.Log($"Saved level for retry: {currentSceneName}");
     }
 
     public void RetryLastLevel()
     {
-        // Retrieve previously saved scene name.
         string sceneName = PlayerPrefs.GetString(RetrySceneKey, "");
 
-        // Validate saved scene.
+        //Validate Saved Scene:
         if (string.IsNullOrWhiteSpace(sceneName))
         {
             Debug.LogError("No previous level found for retry!");
@@ -129,14 +112,14 @@ public class sceneManager : MonoBehaviour
             return;
         }
 
-        // Verify scene exists in Build Profiles.
+        //Scene Exists In Build Profiles:
         if (!Application.CanStreamedLevelBeLoaded(sceneName))
         {
             Debug.LogError($"Cannot load saved level: {sceneName}");
             return;
         }
 
-        // Load the previous gameplay level.
+        //Load the previous gameplay level:
         LoadLevel(sceneName);
     }
 }

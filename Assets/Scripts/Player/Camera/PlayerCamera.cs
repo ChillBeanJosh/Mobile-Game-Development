@@ -8,10 +8,18 @@ public struct CameraInput
 public class PlayerCamera : MonoBehaviour
 {
     [SerializeField] private float sensitivity = 0.1f;
+    private const string SensitivityKey = "PlayerSensitivity";
     private Vector3 _eulerAngles;
 
     public void Initialize(Transform target)
     {
+        // Load saved sensitivity
+        sensitivity = PlayerPrefs.GetFloat(
+            SensitivityKey,
+            sensitivity
+        );
+
+
         transform.position = target.position;
         transform.eulerAngles = _eulerAngles = target.eulerAngles;
     }

@@ -73,7 +73,9 @@ public class UpgradeItemUI : MonoBehaviour
     {
         for (int i = 0; i < progressSegments.Count; i++)
         {
-            progressSegments[i].color = i < currentLevel ? filledColor : emptyColor;
+            progressSegments[i].color = i < currentLevel 
+                ? filledColor 
+                : emptyColor;
         }
     }
 
@@ -97,32 +99,30 @@ public class UpgradeItemUI : MonoBehaviour
             button1.interactable = false;
             return;
         }
-
         currentLevel = Mathf.Clamp(currentLevel, 0, maximumLevel);
 
-        // Text 1: Upgrade Name.
-        if (text1 != null)
-        {
-            text1.text = upgradeDisplayName;
-        }
+        // Text 1: Upgrade Name
+        if (text1 != null) text1.text = upgradeDisplayName;
+        
 
-        // Text 2: Upgrade Level and Current Amount.
+        // Text 2: Upgrade Level & Current Amount
         if (text2 != null)
         {
             float amount =  StatusUpgrade.Instance.GetUpgradeAmount(upgradeID);
             text2.text = $"Level {currentLevel}/{maximumLevel} | {amount:0.##}";
         }
 
-        // Segmented Progress Bar.
+        //Segmented Progress Bar
         UpdateProgressBar(currentLevel);
 
-        // Purchase Button.
+        //Purchase Button
         bool isMaxed = currentLevel >= maximumLevel;
 
+        //Enable || Disable Purchase Button
         if (button1 != null) button1.interactable = !isMaxed && StatusUpgrade.Instance.CanPurchaseUpgrade(upgradeID);
         
 
-        // Display next purchase price.
+        //Display next purchase price:
         if (buttonText != null)
         {
             buttonText.text = isMaxed

@@ -13,20 +13,17 @@ public class LevelObjects : MonoBehaviour
 
     private void Awake()
     {
-        // Automatically find Button if not assigned.
         if (button == null) button = GetComponent<Button>();
         if (button == null) Debug.LogError("Level Button reference is missing!", this);     
     }
 
     private void OnEnable()
     {
-        // Register button click.
         if (button != null) button.onClick.AddListener(LoadLevel);     
     }
 
     private void OnDisable()
     {
-        // Remove listener to prevent duplicate registrations.
         if (button != null) button.onClick.RemoveListener(LoadLevel);       
     }
 
@@ -40,7 +37,7 @@ public class LevelObjects : MonoBehaviour
         sceneManager.Instance.LoadLevel(sceneName);
     }
 
-    // Used by LevelSelectionMenuManager.
+    //LevelSelectionMenuManager.cs Accessor:
     public void SetInteractable(bool state)
     {
         if (button != null) button.interactable = state;     

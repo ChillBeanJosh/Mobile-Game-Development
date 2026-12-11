@@ -4,7 +4,6 @@ using UnityEngine;
 public class UpgradeMenuManager : MonoBehaviour
 {
     [SerializeField] private TextMeshProUGUI totalCurrency;
-
     private const string MoneySaveKey = "TotalMoney";
 
     private void OnEnable()
