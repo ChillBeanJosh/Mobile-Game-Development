@@ -278,9 +278,65 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7377995456464305130, guid: 3e67cf9901c50f54e9646f0353f144a9, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -4701408785769208049, guid: 3e67cf9901c50f54e9646f0353f144a9, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -3923787298217450787, guid: 3e67cf9901c50f54e9646f0353f144a9, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -2656431786303760210, guid: 3e67cf9901c50f54e9646f0353f144a9, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -2501535048295114855, guid: 3e67cf9901c50f54e9646f0353f144a9, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 54176632310195173, guid: 3e67cf9901c50f54e9646f0353f144a9, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 3e67cf9901c50f54e9646f0353f144a9, type: 3}
       propertyPath: m_Name
       value: battle stance
+      objectReference: {fileID: 0}
+    - target: {fileID: 1595015840297235431, guid: 3e67cf9901c50f54e9646f0353f144a9, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2295091172823854377, guid: 3e67cf9901c50f54e9646f0353f144a9, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5683655994813053615, guid: 3e67cf9901c50f54e9646f0353f144a9, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7036213049465896255, guid: 3e67cf9901c50f54e9646f0353f144a9, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7805526822645722550, guid: 3e67cf9901c50f54e9646f0353f144a9, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7882376022164389543, guid: 3e67cf9901c50f54e9646f0353f144a9, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8392859296716459538, guid: 3e67cf9901c50f54e9646f0353f144a9, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8620240043795022951, guid: 3e67cf9901c50f54e9646f0353f144a9, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

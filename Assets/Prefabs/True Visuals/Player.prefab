@@ -83,7 +83,7 @@ MonoBehaviour:
   m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
-  m_ReferenceResolution: {x: 1920, y: 1080}
+  m_ReferenceResolution: {x: 1080, y: 1920}
   m_ScreenMatchMode: 0
   m_MatchWidthOrHeight: 0.5
   m_PhysicalUnit: 3
@@ -215,6 +215,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   playerParry: {fileID: 9217719720009431571}
   playerMovement: {fileID: 7184904856361745139}
+  targetCamera: {fileID: 0}
   eyeIcon: {fileID: 3417803981763682441}
   swordIcon: {fileID: 8823975222409720368}
   shieldIcon: {fileID: 7829028570740702257}

@@ -2022,6 +2022,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7184904856361745139, guid: 6f7684ac5ceb4b649bdbe0e7ffa3c4a3, type: 3}
+      propertyPath: mass
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7184904856361745139, guid: 6f7684ac5ceb4b649bdbe0e7ffa3c4a3, type: 3}
       propertyPath: boxMax.x
       value: 26
       objectReference: {fileID: 0}
