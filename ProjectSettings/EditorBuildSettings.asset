@@ -27,6 +27,18 @@ EditorBuildSettings:
     path: Assets/Scenes/Level_6.unity
     guid: 98f0b15c4278a314eac19160f867d6b5
   - enabled: 1
+    path: Assets/Scenes/Level_7.unity
+    guid: 5fa6f8bc001fb9343ada1c290bb69b39
+  - enabled: 1
+    path: Assets/Scenes/Level_8.unity
+    guid: 9cc90457779266f4eaf7100ce7390727
+  - enabled: 1
+    path: Assets/Scenes/Level_9.unity
+    guid: 9b8a08b1e69eda145b93f4c799d4fc4d
+  - enabled: 1
+    path: Assets/Scenes/Level_10.unity
+    guid: 6f43d2d460495a340b6b2f2c7ae816a8
+  - enabled: 1
     path: Assets/Scenes/GameOver.unity
     guid: c04f8388b1f3cd44f8497d4a56c1c027
   - enabled: 1
