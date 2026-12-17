@@ -30,6 +30,8 @@ public class LevelSelectionMenuManager : MonoBehaviour
 
             levelObjects[i].SetInteractable(isUnlocked);
         }
+
+        Debug.Log($"[Level Selection] Refreshed level selection. Unlocked Levels: {UnlockedLevels}");
     }
 
     public void OnClickBack()

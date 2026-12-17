@@ -19,8 +19,8 @@ public class OutputScore : MonoBehaviour
         float totalMoney = PlayerPrefs.GetFloat(MoneySaveKey, 0f);
 
         //Assign Stats Saved:
-        if (scoreOutput != null) scoreOutput.text = $"Score: {finalScore:F0}";
-        if (peakSpeedOutput != null) peakSpeedOutput.text = $"Top Speed: {peakSpeed:F1}";
-        if (totalCurrency != null) totalCurrency.text = $"Total Money: {totalMoney:F0}";      
+        if (scoreOutput != null) scoreOutput.text = $"{finalScore:F0}";
+        if (peakSpeedOutput != null) peakSpeedOutput.text = $"{peakSpeed:F1}";
+        if (totalCurrency != null) totalCurrency.text = $"{totalMoney:F0}";      
     }
 }

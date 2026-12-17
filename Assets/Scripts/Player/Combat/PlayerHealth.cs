@@ -82,6 +82,7 @@ public class PlayerHealth : MonoBehaviour
     private void OnDie()
     {
         SaveRunData();
+        EvaluateNearClearAd();
         sceneManager.Instance.SaveCurrentLevelForRetry();
         sceneManager.Instance.LoadGameOver();
     }
@@ -94,20 +95,15 @@ public class PlayerHealth : MonoBehaviour
         sceneManager.Instance.LoadLevelClear();
     }
 
-    private void AdPopUpChance()
+    private void EvaluateNearClearAd()
     {
-        //Ad is always loaded no need to call load:
+        AdsManagerScript activeAds = AdsManagerScript.Instance != null
+            ? AdsManagerScript.Instance
+            : adsManager;
+
+        if (activeAds == null) return;
         
-        
-        //Conditional Logic to call ShowInterstitial():
-        float clearPercentage = 0.50f;
-        if (maxSpeed / speedLevelClearThreshold >= clearPercentage)
-        {
-            //1.) Only Show An Ad When The Player Gets Over 50% of the Level CLear:
-            
-        }
-        
-        
+        activeAds.TryShowNearClearGameOverAd(maxSpeed, speedLevelClearThreshold);
     }
 
     public float GetCurrentScore() => currentScore;

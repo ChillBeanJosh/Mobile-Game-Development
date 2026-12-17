@@ -6,6 +6,7 @@ public class PlayerStatusIndicators : MonoBehaviour
     [Header("References:")]
     [SerializeField] private PlayerParry playerParry;
     [SerializeField] private PlayerMovement playerMovement;
+    [SerializeField] private Transform targetCamera;
 
     [Space]
 
@@ -55,5 +56,23 @@ public class PlayerStatusIndicators : MonoBehaviour
         {
             icon.enabled = visible;
         }
+    }
+
+    private void LateUpdate()
+    {
+        if (targetCamera == null)
+        {
+            if (Camera.main != null)
+            {
+                targetCamera = Camera.main.transform;
+            }
+            else
+            {
+                return;
+            }
+        }
+
+        // Camera-aligned billboard: stays upright relative to the camera's view
+        transform.rotation = targetCamera.rotation;
     }
 }
